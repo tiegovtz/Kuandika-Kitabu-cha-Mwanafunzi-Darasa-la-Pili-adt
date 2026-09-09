@@ -71,55 +71,11 @@
   outline-offset: 3px;
 }
 
-.drawing-status-row {
-  display: flex;
-  min-width: min(100%, 18rem);
-  flex: 1 1 18rem;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.drawing-status-row label {
-  flex: 0 0 auto;
-  color: #334155;
-  font-weight: 700;
-}
-
-#content input.drawing-response[type="text"] {
-  min-width: 0;
-  min-height: 2.75rem;
-  height: 2.75rem;
-  flex: 1 1 auto;
-  border: 2px solid #f59e0b;
-  border-radius: 0.7rem;
-  background: #fffbeb;
-  background-image: none;
-  padding: 0.45rem 0.7rem;
-  color: #92400e;
-  font-family: "Sassoon Primary", "SassoonPrimary", sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-#content input.drawing-response.is-complete[type="text"] {
-  border-color: #059669;
-  background: #ecfdf5;
-  color: #065f46;
-}
-
 .integrated-text-response {
   margin-top: 0.8rem;
   border-top: 1px solid #cbd5e1;
   padding-top: 0.75rem;
   color: #334155;
-}
-
-.integrated-text-response label {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: #183f5b;
-  font-weight: 700;
 }
 
 #content .drawing-alternative-input {
@@ -145,36 +101,20 @@
   outline-offset: 3px;
 }
 
-.writing-practice-status {
-  margin-top: 0.5rem;
-  color: #065f46;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
 @media (max-width: 640px) {
-  .drawing-actions,
-  .drawing-status-row {
+  .drawing-actions {
     align-items: stretch;
     flex-direction: column;
   }
 
-  .drawing-status-row {
-    min-width: 100%;
-    flex-basis: auto;
-  }
-
-  .drawing-clear,
-  #content input.drawing-response[type="text"] {
+  .drawing-clear {
     width: 100%;
   }
 }
 
 @media print {
   .drawing-clear,
-  .drawing-status-row,
-  .integrated-text-response,
-  .writing-practice-status {
+  .integrated-text-response {
     display: none;
   }
 }

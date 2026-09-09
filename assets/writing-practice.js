@@ -46,27 +46,6 @@
     return node;
   }
 
-  function alternativeLabelText(ariaLabel) {
-    var label = String(ariaLabel || "").toLowerCase();
-    if (label.indexOf("sentensi") !== -1) {
-      return "Ingiza sentensi kwa kibodi au kutumia Breli.";
-    }
-    if (label.indexOf("neno") !== -1 || label.indexOf("jina") !== -1) {
-      return "Ingiza neno kwa kibodi au kutumia Breli.";
-    }
-    if (label.indexOf("herufi") !== -1) {
-      return "Ingiza herufi kwa kibodi au kutumia Breli.";
-    }
-    if (
-      label.indexOf("habari") !== -1 ||
-      label.indexOf("aya") !== -1 ||
-      label.indexOf("hadithi") !== -1
-    ) {
-      return "Ingiza habari au hadithi kwa kibodi au kutumia Breli.";
-    }
-    return "Ingiza jibu kwa kibodi au kutumia Breli.";
-  }
-
   function responseIsComplete(canvas) {
     var alternative = document.querySelector(
       '[data-canvas-alternative="' + canvas.id + '"]'
@@ -81,9 +60,6 @@
     var response = document.querySelector(
       '[data-canvas-response="' + canvas.id + '"]'
     );
-    var status = document.querySelector(
-      '[data-canvas-live-status="' + canvas.id + '"]'
-    );
     if (!response) return;
 
     var complete = responseIsComplete(canvas);
@@ -92,12 +68,6 @@
       response.value = nextValue;
       response.dispatchEvent(new Event("input", { bubbles: true }));
       response.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    response.classList.toggle("is-complete", complete);
-    if (status) {
-      status.textContent = complete
-        ? "Jibu lako limehifadhiwa kwenye kifaa hiki."
-        : "Bado hujaongeza jibu.";
     }
   }
 
@@ -336,44 +306,21 @@
     clearButton.setAttribute("aria-label", "Futa mwandiko wa: " + ariaLabel);
     actions.appendChild(clearButton);
 
-    var statusRow = element("div", "drawing-status-row");
     var responseId = sourceId + "-response";
-    var statusLabel = element("label", "", "Hali ya jibu");
-    statusLabel.htmlFor = responseId;
-    statusRow.appendChild(statusLabel);
-
-    var response = element("input", "drawing-response");
-    response.type = "text";
+    var response = element("input", "");
+    response.type = "hidden";
     response.id = responseId;
     response.readOnly = true;
-    response.setAttribute("aria-label", "Hali ya kukamilika kwa: " + ariaLabel);
     response.setAttribute("data-canvas-response", sourceId);
     response.setAttribute(
       "data-aria-id",
       control.getAttribute("data-aria-id") || sourceId + "-answer"
     );
-    statusRow.appendChild(response);
-    actions.appendChild(statusRow);
+    actions.appendChild(response);
     practice.appendChild(actions);
 
     var alternativeWrap = element("div", "integrated-text-response");
     var alternativeId = sourceId + "-keyboard-braille";
-    var alternativeLabelId = alternativeId + "-label";
-    var alternativeLabel = element(
-      "label",
-      "",
-      control.getAttribute("data-keyboard-braille-label") ||
-        alternativeLabelText(ariaLabel)
-    );
-    alternativeLabel.id = alternativeLabelId;
-    alternativeLabel.htmlFor = alternativeId;
-    var alternativeNarrationId = control.getAttribute("data-id");
-    if (alternativeNarrationId) {
-      alternativeLabel.setAttribute("data-id", alternativeNarrationId);
-    }
-    alternativeWrap.setAttribute("role", "group");
-    alternativeWrap.setAttribute("aria-labelledby", alternativeLabelId);
-    alternativeWrap.appendChild(alternativeLabel);
 
     var alternativeRows = Number.parseInt(
       control.getAttribute("data-alternative-rows"),
@@ -397,20 +344,11 @@
     alternative.spellcheck = false;
     alternative.value = originalValue.trim();
     alternative.setAttribute("role", "textbox");
-    alternative.setAttribute("aria-labelledby", alternativeLabelId);
+    alternative.setAttribute("aria-label", ariaLabel);
     alternative.setAttribute("data-canvas-alternative", sourceId);
     alternative.setAttribute("data-practice-storage", sourceId + "-alternative");
     alternativeWrap.appendChild(alternative);
     practice.appendChild(alternativeWrap);
-
-    var liveStatus = element(
-      "p",
-      "writing-practice-status",
-      "Bado hujaongeza jibu."
-    );
-    liveStatus.setAttribute("aria-live", "polite");
-    liveStatus.setAttribute("data-canvas-live-status", sourceId);
-    practice.appendChild(liveStatus);
 
     control.dataset.drawingConverted = "true";
     control.parentNode.replaceChild(practice, control);
