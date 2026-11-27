@@ -659,6 +659,11 @@ ul.source-speech-bubble {
 /* The shared reader dock is wider than a small phone in its desktop layout.
    Reflow it into two touch-friendly rows and reserve enough scroll space for
    both the dock and the floating activity action. */
+#content .glossary-term[data-glossary-focus] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 body:has(#nav-container [class~="bottom-18"]) main {
   padding-bottom: 7rem;
 }
